@@ -1,0 +1,15 @@
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\bin\Debug\DL_WBY_PROJECT01.exe.config
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\bin\Debug\DL_WBY_PROJECT01.exe
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\bin\Debug\DL_WBY_PROJECT01.pdb
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\bin\Debug\SunnyUI.Common.dll
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\bin\Debug\SunnyUI.dll
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\bin\Debug\SunnyUI.Common.xml
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\obj\Debug\DL_WBY_PROJECT01.csproj.AssemblyReference.cache
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\obj\Debug\DL_WBY_PROJECT01.Main.resources
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\obj\Debug\DL_WBY_PROJECT01.Properties.Resources.resources
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\obj\Debug\DL_WBY_PROJECT01.csproj.GenerateResource.cache
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\obj\Debug\DL_WBY_PROJECT01.csproj.CoreCompileInputs.cache
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\obj\Debug\DL_WBY_P.86A51754.Up2Date
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\obj\Debug\DL_WBY_PROJECT01.exe
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\obj\Debug\DL_WBY_PROJECT01.pdb
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\obj\Debug\DL_WBY_PROJECT01.exe.config
