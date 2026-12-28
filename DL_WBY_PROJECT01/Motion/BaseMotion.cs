@@ -10,5 +10,7 @@ namespace DL_WBY_PROJECT01.Motion
     public abstract class BaseMotion
     {
         public abstract ApiResult<List<string>> GetIp();
+        public abstract ApiResult<string> OpenETH(string ipaddr);
+
     }
 }

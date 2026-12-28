@@ -13,3 +13,6 @@ C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\obj\Debu
 C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\obj\Debug\DL_WBY_PROJECT01.exe
 C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\obj\Debug\DL_WBY_PROJECT01.pdb
 C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\obj\Debug\DL_WBY_PROJECT01.exe.config
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\bin\Debug\Newtonsoft.Json.dll
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\bin\Debug\SqlSugar.dll
+C:\Users\OO\Desktop\notebook\jieduan2\DL_WBY_PROJECT01\DL_WBY_PROJECT01\bin\Debug\Newtonsoft.Json.xml

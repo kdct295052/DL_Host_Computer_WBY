@@ -1,5 +1,6 @@
 ﻿using cszmcaux;
 using DL_WBY_PROJECT01.Entity;
+using Sunny.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,6 +29,25 @@ namespace DL_WBY_PROJECT01.Motion
                     return ApiResult<List<string>>.Success(new List<string> { result });
                 }
             }
+        }
+
+        public override ApiResult<string> OpenETH(string ipaddr)
+        {
+            if (string.IsNullOrEmpty(ipaddr)) { 
+            return ApiResult<string>.Fail("IP地址不能为空");
+
+
+            }
+          zmcaux.ZAux_OpenEth(ipaddr, out IntPtr phandle);
+            if (phandle.ToString().Length != 0)
+            {
+                return ApiResult<string>.Success("创建成功");
+
+            }
+            else { 
+            return ApiResult<string>.Fail("创建失败");
+            }
+          
         }
     }
 }

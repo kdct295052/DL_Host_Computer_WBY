@@ -218,6 +218,13 @@
             this.uiTextBox_log = new Sunny.UI.UITextBox();
             this.statusStrip_Main = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel_ConnectStatus = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripStatusLabel2 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripStatusLabel3 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripStatusLabel4 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripStatusLabel5 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripStatusLabel6 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripStatusLabel7 = new System.Windows.Forms.ToolStripStatusLabel();
             this.uiLineChart_Trajectory = new Sunny.UI.UILineChart();
             this.uiGroupBox_MoveControl = new Sunny.UI.UIGroupBox();
             this.uiRadioButton_HighSpeed = new Sunny.UI.UIRadioButton();
@@ -230,13 +237,9 @@
             this.uiImageButton_Down = new Sunny.UI.UIImageButton();
             this.uiImageButton_Left = new Sunny.UI.UIImageButton();
             this.uiImageButton_Up = new Sunny.UI.UIImageButton();
-            this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.toolStripStatusLabel2 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.toolStripStatusLabel3 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.toolStripStatusLabel4 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.toolStripStatusLabel5 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.toolStripStatusLabel6 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.toolStripStatusLabel7 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.uiGroupBox1 = new Sunny.UI.UIGroupBox();
+            this.uiRadioButton_Card1 = new Sunny.UI.UIRadioButton();
+            this.uiRadioButton_Card2 = new Sunny.UI.UIRadioButton();
             this.uiTabControl_Main.SuspendLayout();
             this.tabPage_MotionControl.SuspendLayout();
             this.uiGroupBox_interpolated.SuspendLayout();
@@ -268,6 +271,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Down)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Left)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Up)).BeginInit();
+            this.uiGroupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
             // uiTabControl_Main
@@ -780,6 +784,7 @@
             this.uiButton_Return_Origin.TabIndex = 1;
             this.uiButton_Return_Origin.Text = "回原";
             this.uiButton_Return_Origin.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiButton_Return_Origin.Click += new System.EventHandler(this.uiButton_Return_Origin_Click);
             // 
             // uiCheckBox_Z
             // 
@@ -1192,6 +1197,7 @@
             this.uiButton_Connect.TabIndex = 2;
             this.uiButton_Connect.Text = "连接";
             this.uiButton_Connect.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiButton_Connect.Click += new System.EventHandler(this.uiButton_Connect_Click);
             // 
             // uiComboBox_IP
             // 
@@ -1231,7 +1237,7 @@
             this.tabPage_LimitOriginSetting.Controls.Add(this.uiButton_SaveAxisParam);
             this.tabPage_LimitOriginSetting.Location = new System.Drawing.Point(0, 40);
             this.tabPage_LimitOriginSetting.Name = "tabPage_LimitOriginSetting";
-            this.tabPage_LimitOriginSetting.Size = new System.Drawing.Size(200, 60);
+            this.tabPage_LimitOriginSetting.Size = new System.Drawing.Size(1259, 765);
             this.tabPage_LimitOriginSetting.TabIndex = 1;
             this.tabPage_LimitOriginSetting.Text = "限位点原点设置";
             this.tabPage_LimitOriginSetting.UseVisualStyleBackColor = true;
@@ -1438,6 +1444,7 @@
             this.uiTextBox_ZOrigin.ShowText = false;
             this.uiTextBox_ZOrigin.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_ZOrigin.TabIndex = 3;
+            this.uiTextBox_ZOrigin.Tag = "homeIo";
             this.uiTextBox_ZOrigin.Text = "0";
             this.uiTextBox_ZOrigin.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_ZOrigin.Watermark = "";
@@ -1454,6 +1461,7 @@
             this.uiTextBox_ZNegativeLimit.ShowText = false;
             this.uiTextBox_ZNegativeLimit.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_ZNegativeLimit.TabIndex = 3;
+            this.uiTextBox_ZNegativeLimit.Tag = "negativeLimitIo";
             this.uiTextBox_ZNegativeLimit.Text = "0";
             this.uiTextBox_ZNegativeLimit.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_ZNegativeLimit.Watermark = "";
@@ -1470,6 +1478,7 @@
             this.uiTextBox_ZAxisType.ShowText = false;
             this.uiTextBox_ZAxisType.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_ZAxisType.TabIndex = 3;
+            this.uiTextBox_ZAxisType.Tag = "axisType";
             this.uiTextBox_ZAxisType.Text = "0";
             this.uiTextBox_ZAxisType.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_ZAxisType.Watermark = "";
@@ -1486,6 +1495,7 @@
             this.uiTextBox_ZPulse.ShowText = false;
             this.uiTextBox_ZPulse.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_ZPulse.TabIndex = 3;
+            this.uiTextBox_ZPulse.Tag = "pilseNum";
             this.uiTextBox_ZPulse.Text = "0";
             this.uiTextBox_ZPulse.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_ZPulse.Watermark = "";
@@ -1502,6 +1512,7 @@
             this.uiTextBox_ZPositiveLimit.ShowText = false;
             this.uiTextBox_ZPositiveLimit.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_ZPositiveLimit.TabIndex = 3;
+            this.uiTextBox_ZPositiveLimit.Tag = "forwardlimitIo";
             this.uiTextBox_ZPositiveLimit.Text = "0";
             this.uiTextBox_ZPositiveLimit.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_ZPositiveLimit.Watermark = "";
@@ -1518,6 +1529,7 @@
             this.uiTextBox_ZAxisNo.ShowText = false;
             this.uiTextBox_ZAxisNo.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_ZAxisNo.TabIndex = 3;
+            this.uiTextBox_ZAxisNo.Tag = "axisNum";
             this.uiTextBox_ZAxisNo.Text = "0";
             this.uiTextBox_ZAxisNo.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_ZAxisNo.Watermark = "";
@@ -1532,6 +1544,7 @@
             this.uiCheckBox_ZNegativeLimit.Name = "uiCheckBox_ZNegativeLimit";
             this.uiCheckBox_ZNegativeLimit.Size = new System.Drawing.Size(150, 29);
             this.uiCheckBox_ZNegativeLimit.TabIndex = 2;
+            this.uiCheckBox_ZNegativeLimit.Tag = "negativeReversed";
             this.uiCheckBox_ZNegativeLimit.Text = "负限位";
             // 
             // uiCheckBox_ZOrigin
@@ -1544,6 +1557,7 @@
             this.uiCheckBox_ZOrigin.Name = "uiCheckBox_ZOrigin";
             this.uiCheckBox_ZOrigin.Size = new System.Drawing.Size(150, 29);
             this.uiCheckBox_ZOrigin.TabIndex = 2;
+            this.uiCheckBox_ZOrigin.Tag = "homeReversed";
             this.uiCheckBox_ZOrigin.Text = "原点";
             // 
             // uiCheckBox_ZPositiveLimit
@@ -1556,6 +1570,7 @@
             this.uiCheckBox_ZPositiveLimit.Name = "uiCheckBox_ZPositiveLimit";
             this.uiCheckBox_ZPositiveLimit.Size = new System.Drawing.Size(150, 29);
             this.uiCheckBox_ZPositiveLimit.TabIndex = 2;
+            this.uiCheckBox_ZPositiveLimit.Tag = "fowardReversed";
             this.uiCheckBox_ZPositiveLimit.Text = "正限位";
             // 
             // uiLabel_ZAxisType
@@ -1566,6 +1581,7 @@
             this.uiLabel_ZAxisType.Name = "uiLabel_ZAxisType";
             this.uiLabel_ZAxisType.Size = new System.Drawing.Size(100, 23);
             this.uiLabel_ZAxisType.TabIndex = 1;
+            this.uiLabel_ZAxisType.Tag = "";
             this.uiLabel_ZAxisType.Text = "轴类型：";
             this.uiLabel_ZAxisType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1577,6 +1593,7 @@
             this.uiLabel_ZPulse.Name = "uiLabel_ZPulse";
             this.uiLabel_ZPulse.Size = new System.Drawing.Size(138, 23);
             this.uiLabel_ZPulse.TabIndex = 1;
+            this.uiLabel_ZPulse.Tag = "";
             this.uiLabel_ZPulse.Text = "脉冲当量：";
             this.uiLabel_ZPulse.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1588,6 +1605,7 @@
             this.uiLabel_ZAxisNo.Name = "uiLabel_ZAxisNo";
             this.uiLabel_ZAxisNo.Size = new System.Drawing.Size(100, 23);
             this.uiLabel_ZAxisNo.TabIndex = 0;
+            this.uiLabel_ZAxisNo.Tag = "";
             this.uiLabel_ZAxisNo.Text = "轴号：";
             this.uiLabel_ZAxisNo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1628,6 +1646,7 @@
             this.uiTextBox_YOrigin.ShowText = false;
             this.uiTextBox_YOrigin.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_YOrigin.TabIndex = 3;
+            this.uiTextBox_YOrigin.Tag = "homeIo";
             this.uiTextBox_YOrigin.Text = "0";
             this.uiTextBox_YOrigin.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_YOrigin.Watermark = "";
@@ -1644,6 +1663,7 @@
             this.uiTextBox_YNegativeLimit.ShowText = false;
             this.uiTextBox_YNegativeLimit.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_YNegativeLimit.TabIndex = 3;
+            this.uiTextBox_YNegativeLimit.Tag = "negativeLimitIo";
             this.uiTextBox_YNegativeLimit.Text = "0";
             this.uiTextBox_YNegativeLimit.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_YNegativeLimit.Watermark = "";
@@ -1660,6 +1680,7 @@
             this.uiTextBox_YAxisType.ShowText = false;
             this.uiTextBox_YAxisType.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_YAxisType.TabIndex = 3;
+            this.uiTextBox_YAxisType.Tag = "axisType";
             this.uiTextBox_YAxisType.Text = "0";
             this.uiTextBox_YAxisType.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_YAxisType.Watermark = "";
@@ -1676,6 +1697,7 @@
             this.uiTextBox_YPulse.ShowText = false;
             this.uiTextBox_YPulse.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_YPulse.TabIndex = 3;
+            this.uiTextBox_YPulse.Tag = "pilseNum";
             this.uiTextBox_YPulse.Text = "0";
             this.uiTextBox_YPulse.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_YPulse.Watermark = "";
@@ -1692,6 +1714,7 @@
             this.uiTextBox_YPositiveLimit.ShowText = false;
             this.uiTextBox_YPositiveLimit.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_YPositiveLimit.TabIndex = 3;
+            this.uiTextBox_YPositiveLimit.Tag = "forwardlimitIo";
             this.uiTextBox_YPositiveLimit.Text = "0";
             this.uiTextBox_YPositiveLimit.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_YPositiveLimit.Watermark = "";
@@ -1710,6 +1733,7 @@
             this.uiTextBox_YAxisNo.ShowText = false;
             this.uiTextBox_YAxisNo.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_YAxisNo.TabIndex = 3;
+            this.uiTextBox_YAxisNo.Tag = "axisNum";
             this.uiTextBox_YAxisNo.Text = "3";
             this.uiTextBox_YAxisNo.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_YAxisNo.Watermark = "";
@@ -1724,6 +1748,7 @@
             this.uiCheckBox_YNegativeLimit.Name = "uiCheckBox_YNegativeLimit";
             this.uiCheckBox_YNegativeLimit.Size = new System.Drawing.Size(150, 29);
             this.uiCheckBox_YNegativeLimit.TabIndex = 2;
+            this.uiCheckBox_YNegativeLimit.Tag = "negativeReversed";
             this.uiCheckBox_YNegativeLimit.Text = "负限位";
             // 
             // uiCheckBox_YOrigin
@@ -1736,6 +1761,7 @@
             this.uiCheckBox_YOrigin.Name = "uiCheckBox_YOrigin";
             this.uiCheckBox_YOrigin.Size = new System.Drawing.Size(150, 29);
             this.uiCheckBox_YOrigin.TabIndex = 2;
+            this.uiCheckBox_YOrigin.Tag = "homeReversed";
             this.uiCheckBox_YOrigin.Text = "原点";
             // 
             // uiCheckBox_YPositiveLimit
@@ -1748,6 +1774,7 @@
             this.uiCheckBox_YPositiveLimit.Name = "uiCheckBox_YPositiveLimit";
             this.uiCheckBox_YPositiveLimit.Size = new System.Drawing.Size(150, 29);
             this.uiCheckBox_YPositiveLimit.TabIndex = 2;
+            this.uiCheckBox_YPositiveLimit.Tag = "fowardReversed";
             this.uiCheckBox_YPositiveLimit.Text = "正限位";
             // 
             // uiLabel_YAxisType
@@ -1758,6 +1785,7 @@
             this.uiLabel_YAxisType.Name = "uiLabel_YAxisType";
             this.uiLabel_YAxisType.Size = new System.Drawing.Size(100, 23);
             this.uiLabel_YAxisType.TabIndex = 1;
+            this.uiLabel_YAxisType.Tag = "";
             this.uiLabel_YAxisType.Text = "轴类型：";
             this.uiLabel_YAxisType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1769,6 +1797,7 @@
             this.uiLabel_YPulse.Name = "uiLabel_YPulse";
             this.uiLabel_YPulse.Size = new System.Drawing.Size(138, 23);
             this.uiLabel_YPulse.TabIndex = 1;
+            this.uiLabel_YPulse.Tag = "";
             this.uiLabel_YPulse.Text = "脉冲当量：";
             this.uiLabel_YPulse.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1780,6 +1809,7 @@
             this.uiLabel_YAxisNo.Name = "uiLabel_YAxisNo";
             this.uiLabel_YAxisNo.Size = new System.Drawing.Size(100, 23);
             this.uiLabel_YAxisNo.TabIndex = 0;
+            this.uiLabel_YAxisNo.Tag = "";
             this.uiLabel_YAxisNo.Text = "轴号：";
             this.uiLabel_YAxisNo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1820,6 +1850,7 @@
             this.uiTextBox_XOrigin.ShowText = false;
             this.uiTextBox_XOrigin.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_XOrigin.TabIndex = 3;
+            this.uiTextBox_XOrigin.Tag = "homeIo";
             this.uiTextBox_XOrigin.Text = "0";
             this.uiTextBox_XOrigin.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_XOrigin.Watermark = "";
@@ -1836,6 +1867,7 @@
             this.uiTextBox_XNegativeLimit.ShowText = false;
             this.uiTextBox_XNegativeLimit.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_XNegativeLimit.TabIndex = 3;
+            this.uiTextBox_XNegativeLimit.Tag = "negativeLimitIo";
             this.uiTextBox_XNegativeLimit.Text = "0";
             this.uiTextBox_XNegativeLimit.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_XNegativeLimit.Watermark = "";
@@ -1852,6 +1884,7 @@
             this.uiTextBox_XAxisType.ShowText = false;
             this.uiTextBox_XAxisType.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_XAxisType.TabIndex = 3;
+            this.uiTextBox_XAxisType.Tag = "axisType";
             this.uiTextBox_XAxisType.Text = "0";
             this.uiTextBox_XAxisType.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_XAxisType.Watermark = "";
@@ -1868,6 +1901,7 @@
             this.uiTextBox_XPulse.ShowText = false;
             this.uiTextBox_XPulse.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_XPulse.TabIndex = 3;
+            this.uiTextBox_XPulse.Tag = "pilseNum";
             this.uiTextBox_XPulse.Text = "0";
             this.uiTextBox_XPulse.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_XPulse.Watermark = "";
@@ -1884,6 +1918,7 @@
             this.uiTextBox_XPositiveLimit.ShowText = false;
             this.uiTextBox_XPositiveLimit.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_XPositiveLimit.TabIndex = 3;
+            this.uiTextBox_XPositiveLimit.Tag = "forwardlimitIo";
             this.uiTextBox_XPositiveLimit.Text = "0";
             this.uiTextBox_XPositiveLimit.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_XPositiveLimit.Watermark = "";
@@ -1902,6 +1937,7 @@
             this.uiTextBox_XAxisNo.ShowText = false;
             this.uiTextBox_XAxisNo.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_XAxisNo.TabIndex = 3;
+            this.uiTextBox_XAxisNo.Tag = "axisNum";
             this.uiTextBox_XAxisNo.Text = "1";
             this.uiTextBox_XAxisNo.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_XAxisNo.Watermark = "";
@@ -1916,6 +1952,7 @@
             this.uiCheckBox_XNegativeLimit.Name = "uiCheckBox_XNegativeLimit";
             this.uiCheckBox_XNegativeLimit.Size = new System.Drawing.Size(150, 29);
             this.uiCheckBox_XNegativeLimit.TabIndex = 2;
+            this.uiCheckBox_XNegativeLimit.Tag = "negativeReversed";
             this.uiCheckBox_XNegativeLimit.Text = "负限位";
             // 
             // uiCheckBox_XOrigin
@@ -1928,6 +1965,7 @@
             this.uiCheckBox_XOrigin.Name = "uiCheckBox_XOrigin";
             this.uiCheckBox_XOrigin.Size = new System.Drawing.Size(150, 29);
             this.uiCheckBox_XOrigin.TabIndex = 2;
+            this.uiCheckBox_XOrigin.Tag = "homeReversed";
             this.uiCheckBox_XOrigin.Text = "原点";
             // 
             // uiCheckBox_XPositiveLimit
@@ -1940,6 +1978,7 @@
             this.uiCheckBox_XPositiveLimit.Name = "uiCheckBox_XPositiveLimit";
             this.uiCheckBox_XPositiveLimit.Size = new System.Drawing.Size(150, 29);
             this.uiCheckBox_XPositiveLimit.TabIndex = 2;
+            this.uiCheckBox_XPositiveLimit.Tag = "fowardReversed";
             this.uiCheckBox_XPositiveLimit.Text = "正限位";
             // 
             // uiLabel_XAxisType
@@ -1950,6 +1989,7 @@
             this.uiLabel_XAxisType.Name = "uiLabel_XAxisType";
             this.uiLabel_XAxisType.Size = new System.Drawing.Size(100, 23);
             this.uiLabel_XAxisType.TabIndex = 1;
+            this.uiLabel_XAxisType.Tag = "";
             this.uiLabel_XAxisType.Text = "轴类型：";
             this.uiLabel_XAxisType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1961,6 +2001,7 @@
             this.uiLabel_XPulse.Name = "uiLabel_XPulse";
             this.uiLabel_XPulse.Size = new System.Drawing.Size(138, 23);
             this.uiLabel_XPulse.TabIndex = 1;
+            this.uiLabel_XPulse.Tag = "";
             this.uiLabel_XPulse.Text = "脉冲当量：";
             this.uiLabel_XPulse.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1972,6 +2013,7 @@
             this.uiLabel_XAxisNo.Name = "uiLabel_XAxisNo";
             this.uiLabel_XAxisNo.Size = new System.Drawing.Size(100, 23);
             this.uiLabel_XAxisNo.TabIndex = 0;
+            this.uiLabel_XAxisNo.Tag = "";
             this.uiLabel_XAxisNo.Text = "轴号：";
             this.uiLabel_XAxisNo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1986,6 +2028,7 @@
             this.uiButton_SaveAxisParam.TabIndex = 0;
             this.uiButton_SaveAxisParam.Text = "保存轴参数";
             this.uiButton_SaveAxisParam.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiButton_SaveAxisParam.Click += new System.EventHandler(this.uiButton_SaveAxisParam_Click);
             // 
             // tabPage_MotionParamSetting
             // 
@@ -1995,7 +2038,7 @@
             this.tabPage_MotionParamSetting.Controls.Add(this.uiGroupBox_MotionParam1);
             this.tabPage_MotionParamSetting.Location = new System.Drawing.Point(0, 40);
             this.tabPage_MotionParamSetting.Name = "tabPage_MotionParamSetting";
-            this.tabPage_MotionParamSetting.Size = new System.Drawing.Size(200, 60);
+            this.tabPage_MotionParamSetting.Size = new System.Drawing.Size(1259, 765);
             this.tabPage_MotionParamSetting.TabIndex = 2;
             this.tabPage_MotionParamSetting.Text = "运动参数设置";
             this.tabPage_MotionParamSetting.UseVisualStyleBackColor = true;
@@ -2011,6 +2054,7 @@
             this.uiButton_SaveMotionParam.TabIndex = 3;
             this.uiButton_SaveMotionParam.Text = "保存参数";
             this.uiButton_SaveMotionParam.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiButton_SaveMotionParam.Click += new System.EventHandler(this.uiButton_SaveMotionParam_Click);
             // 
             // uiGroupBox_MotionParam3
             // 
@@ -2051,6 +2095,7 @@
             this.uiTextBox_MotionParam3Axis3Pulse.ShowText = false;
             this.uiTextBox_MotionParam3Axis3Pulse.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam3Axis3Pulse.TabIndex = 3;
+            this.uiTextBox_MotionParam3Axis3Pulse.Tag = "TextBox_fast";
             this.uiTextBox_MotionParam3Axis3Pulse.Text = "10000";
             this.uiTextBox_MotionParam3Axis3Pulse.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam3Axis3Pulse.Watermark = "";
@@ -2067,6 +2112,7 @@
             this.uiTextBox_MotionParam3Axis2Pulse.ShowText = false;
             this.uiTextBox_MotionParam3Axis2Pulse.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam3Axis2Pulse.TabIndex = 3;
+            this.uiTextBox_MotionParam3Axis2Pulse.Tag = "TextBox_sramp";
             this.uiTextBox_MotionParam3Axis2Pulse.Text = "0";
             this.uiTextBox_MotionParam3Axis2Pulse.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam3Axis2Pulse.Watermark = "";
@@ -2083,6 +2129,7 @@
             this.uiTextBox_MotionParam3Axis1Pulse.ShowText = false;
             this.uiTextBox_MotionParam3Axis1Pulse.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam3Axis1Pulse.TabIndex = 3;
+            this.uiTextBox_MotionParam3Axis1Pulse.Tag = "TextBox_decel";
             this.uiTextBox_MotionParam3Axis1Pulse.Text = "0";
             this.uiTextBox_MotionParam3Axis1Pulse.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam3Axis1Pulse.Watermark = "";
@@ -2099,6 +2146,7 @@
             this.uiTextBox_MotionParam3Axis3No.ShowText = false;
             this.uiTextBox_MotionParam3Axis3No.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam3Axis3No.TabIndex = 3;
+            this.uiTextBox_MotionParam3Axis3No.Tag = "TextBox_accel";
             this.uiTextBox_MotionParam3Axis3No.Text = "0";
             this.uiTextBox_MotionParam3Axis3No.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam3Axis3No.Watermark = "";
@@ -2115,6 +2163,7 @@
             this.uiTextBox_MotionParam3Axis2No.ShowText = false;
             this.uiTextBox_MotionParam3Axis2No.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam3Axis2No.TabIndex = 3;
+            this.uiTextBox_MotionParam3Axis2No.Tag = "TextBox_speed";
             this.uiTextBox_MotionParam3Axis2No.Text = "0";
             this.uiTextBox_MotionParam3Axis2No.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam3Axis2No.Watermark = "";
@@ -2131,6 +2180,7 @@
             this.uiTextBox_MotionParam3Axis1No.ShowText = false;
             this.uiTextBox_MotionParam3Axis1No.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam3Axis1No.TabIndex = 3;
+            this.uiTextBox_MotionParam3Axis1No.Tag = "TextBox_lspeed";
             this.uiTextBox_MotionParam3Axis1No.Text = "0";
             this.uiTextBox_MotionParam3Axis1No.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam3Axis1No.Watermark = "";
@@ -2183,9 +2233,9 @@
             // 
             this.uiLabel_MotionParam3Axis2No.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.uiLabel_MotionParam3Axis2No.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.uiLabel_MotionParam3Axis2No.Location = new System.Drawing.Point(455, 37);
+            this.uiLabel_MotionParam3Axis2No.Location = new System.Drawing.Point(393, 37);
             this.uiLabel_MotionParam3Axis2No.Name = "uiLabel_MotionParam3Axis2No";
-            this.uiLabel_MotionParam3Axis2No.Size = new System.Drawing.Size(100, 23);
+            this.uiLabel_MotionParam3Axis2No.Size = new System.Drawing.Size(162, 23);
             this.uiLabel_MotionParam3Axis2No.TabIndex = 0;
             this.uiLabel_MotionParam3Axis2No.Text = "运行速度：";
             this.uiLabel_MotionParam3Axis2No.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -2240,6 +2290,7 @@
             this.uiTextBox_MotionParam2Axis3Pulse.ShowText = false;
             this.uiTextBox_MotionParam2Axis3Pulse.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam2Axis3Pulse.TabIndex = 3;
+            this.uiTextBox_MotionParam2Axis3Pulse.Tag = "TextBox_fast";
             this.uiTextBox_MotionParam2Axis3Pulse.Text = "10000";
             this.uiTextBox_MotionParam2Axis3Pulse.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam2Axis3Pulse.Watermark = "";
@@ -2256,6 +2307,7 @@
             this.uiTextBox_MotionParam2Axis2Pulse.ShowText = false;
             this.uiTextBox_MotionParam2Axis2Pulse.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam2Axis2Pulse.TabIndex = 3;
+            this.uiTextBox_MotionParam2Axis2Pulse.Tag = "TextBox_sramp";
             this.uiTextBox_MotionParam2Axis2Pulse.Text = "0";
             this.uiTextBox_MotionParam2Axis2Pulse.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam2Axis2Pulse.Watermark = "";
@@ -2272,6 +2324,7 @@
             this.uiTextBox_MotionParam2Axis1Pulse.ShowText = false;
             this.uiTextBox_MotionParam2Axis1Pulse.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam2Axis1Pulse.TabIndex = 3;
+            this.uiTextBox_MotionParam2Axis1Pulse.Tag = "TextBox_decel";
             this.uiTextBox_MotionParam2Axis1Pulse.Text = "0";
             this.uiTextBox_MotionParam2Axis1Pulse.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam2Axis1Pulse.Watermark = "";
@@ -2288,6 +2341,7 @@
             this.uiTextBox_MotionParam2Axis3No.ShowText = false;
             this.uiTextBox_MotionParam2Axis3No.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam2Axis3No.TabIndex = 3;
+            this.uiTextBox_MotionParam2Axis3No.Tag = "TextBox_accel";
             this.uiTextBox_MotionParam2Axis3No.Text = "0";
             this.uiTextBox_MotionParam2Axis3No.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam2Axis3No.Watermark = "";
@@ -2304,6 +2358,7 @@
             this.uiTextBox_MotionParam2Axis2No.ShowText = false;
             this.uiTextBox_MotionParam2Axis2No.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam2Axis2No.TabIndex = 3;
+            this.uiTextBox_MotionParam2Axis2No.Tag = "TextBox_speed";
             this.uiTextBox_MotionParam2Axis2No.Text = "0";
             this.uiTextBox_MotionParam2Axis2No.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam2Axis2No.Watermark = "";
@@ -2320,6 +2375,7 @@
             this.uiTextBox_MotionParam2Axis1No.ShowText = false;
             this.uiTextBox_MotionParam2Axis1No.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam2Axis1No.TabIndex = 3;
+            this.uiTextBox_MotionParam2Axis1No.Tag = "TextBox_lspeed";
             this.uiTextBox_MotionParam2Axis1No.Text = "0";
             this.uiTextBox_MotionParam2Axis1No.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam2Axis1No.Watermark = "";
@@ -2372,9 +2428,9 @@
             // 
             this.uiLabel_MotionParam2Axis2No.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.uiLabel_MotionParam2Axis2No.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.uiLabel_MotionParam2Axis2No.Location = new System.Drawing.Point(455, 37);
+            this.uiLabel_MotionParam2Axis2No.Location = new System.Drawing.Point(393, 37);
             this.uiLabel_MotionParam2Axis2No.Name = "uiLabel_MotionParam2Axis2No";
-            this.uiLabel_MotionParam2Axis2No.Size = new System.Drawing.Size(100, 23);
+            this.uiLabel_MotionParam2Axis2No.Size = new System.Drawing.Size(162, 23);
             this.uiLabel_MotionParam2Axis2No.TabIndex = 0;
             this.uiLabel_MotionParam2Axis2No.Text = "运行速度：";
             this.uiLabel_MotionParam2Axis2No.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -2429,6 +2485,7 @@
             this.uiTextBox_MotionParam1Axis3Pulse.ShowText = false;
             this.uiTextBox_MotionParam1Axis3Pulse.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam1Axis3Pulse.TabIndex = 3;
+            this.uiTextBox_MotionParam1Axis3Pulse.Tag = "TextBox_fast";
             this.uiTextBox_MotionParam1Axis3Pulse.Text = "10000";
             this.uiTextBox_MotionParam1Axis3Pulse.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam1Axis3Pulse.Watermark = "";
@@ -2447,6 +2504,7 @@
             this.uiTextBox_MotionParam1Axis2Pulse.ShowText = false;
             this.uiTextBox_MotionParam1Axis2Pulse.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam1Axis2Pulse.TabIndex = 3;
+            this.uiTextBox_MotionParam1Axis2Pulse.Tag = "TextBox_sramp";
             this.uiTextBox_MotionParam1Axis2Pulse.Text = "50";
             this.uiTextBox_MotionParam1Axis2Pulse.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam1Axis2Pulse.Watermark = "";
@@ -2465,6 +2523,7 @@
             this.uiTextBox_MotionParam1Axis1Pulse.ShowText = false;
             this.uiTextBox_MotionParam1Axis1Pulse.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam1Axis1Pulse.TabIndex = 3;
+            this.uiTextBox_MotionParam1Axis1Pulse.Tag = "TextBox_decel";
             this.uiTextBox_MotionParam1Axis1Pulse.Text = "10";
             this.uiTextBox_MotionParam1Axis1Pulse.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam1Axis1Pulse.Watermark = "";
@@ -2483,6 +2542,7 @@
             this.uiTextBox_MotionParam1Axis3No.ShowText = false;
             this.uiTextBox_MotionParam1Axis3No.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam1Axis3No.TabIndex = 3;
+            this.uiTextBox_MotionParam1Axis3No.Tag = "TextBox_accel";
             this.uiTextBox_MotionParam1Axis3No.Text = "10";
             this.uiTextBox_MotionParam1Axis3No.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam1Axis3No.Watermark = "";
@@ -2501,6 +2561,7 @@
             this.uiTextBox_MotionParam1Axis2No.ShowText = false;
             this.uiTextBox_MotionParam1Axis2No.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam1Axis2No.TabIndex = 3;
+            this.uiTextBox_MotionParam1Axis2No.Tag = "TextBox_speed";
             this.uiTextBox_MotionParam1Axis2No.Text = "10";
             this.uiTextBox_MotionParam1Axis2No.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam1Axis2No.Watermark = "";
@@ -2517,6 +2578,7 @@
             this.uiTextBox_MotionParam1Axis1No.ShowText = false;
             this.uiTextBox_MotionParam1Axis1No.Size = new System.Drawing.Size(150, 29);
             this.uiTextBox_MotionParam1Axis1No.TabIndex = 3;
+            this.uiTextBox_MotionParam1Axis1No.Tag = "TextBox_lspeed";
             this.uiTextBox_MotionParam1Axis1No.Text = "0";
             this.uiTextBox_MotionParam1Axis1No.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox_MotionParam1Axis1No.Watermark = "";
@@ -2569,9 +2631,9 @@
             // 
             this.uiLabel_MotionParam1Axis2No.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.uiLabel_MotionParam1Axis2No.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.uiLabel_MotionParam1Axis2No.Location = new System.Drawing.Point(455, 37);
+            this.uiLabel_MotionParam1Axis2No.Location = new System.Drawing.Point(393, 37);
             this.uiLabel_MotionParam1Axis2No.Name = "uiLabel_MotionParam1Axis2No";
-            this.uiLabel_MotionParam1Axis2No.Size = new System.Drawing.Size(100, 23);
+            this.uiLabel_MotionParam1Axis2No.Size = new System.Drawing.Size(162, 23);
             this.uiLabel_MotionParam1Axis2No.TabIndex = 0;
             this.uiLabel_MotionParam1Axis2No.Text = "运行速度：";
             this.uiLabel_MotionParam1Axis2No.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -2928,6 +2990,49 @@
             this.toolStripStatusLabel_ConnectStatus.Size = new System.Drawing.Size(100, 24);
             this.toolStripStatusLabel_ConnectStatus.Text = "连接状态：";
             // 
+            // toolStripStatusLabel1
+            // 
+            this.toolStripStatusLabel1.AutoSize = false;
+            this.toolStripStatusLabel1.BackColor = System.Drawing.Color.Red;
+            this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
+            this.toolStripStatusLabel1.Size = new System.Drawing.Size(70, 24);
+            // 
+            // toolStripStatusLabel2
+            // 
+            this.toolStripStatusLabel2.Name = "toolStripStatusLabel2";
+            this.toolStripStatusLabel2.Size = new System.Drawing.Size(94, 24);
+            this.toolStripStatusLabel2.Text = "X轴位置：";
+            // 
+            // toolStripStatusLabel3
+            // 
+            this.toolStripStatusLabel3.Name = "toolStripStatusLabel3";
+            this.toolStripStatusLabel3.Size = new System.Drawing.Size(47, 24);
+            this.toolStripStatusLabel3.Text = "0.00";
+            // 
+            // toolStripStatusLabel4
+            // 
+            this.toolStripStatusLabel4.Name = "toolStripStatusLabel4";
+            this.toolStripStatusLabel4.Size = new System.Drawing.Size(93, 24);
+            this.toolStripStatusLabel4.Text = "Y轴位置：";
+            // 
+            // toolStripStatusLabel5
+            // 
+            this.toolStripStatusLabel5.Name = "toolStripStatusLabel5";
+            this.toolStripStatusLabel5.Size = new System.Drawing.Size(47, 24);
+            this.toolStripStatusLabel5.Text = "0.00";
+            // 
+            // toolStripStatusLabel6
+            // 
+            this.toolStripStatusLabel6.Name = "toolStripStatusLabel6";
+            this.toolStripStatusLabel6.Size = new System.Drawing.Size(93, 24);
+            this.toolStripStatusLabel6.Text = "Z轴位置：";
+            // 
+            // toolStripStatusLabel7
+            // 
+            this.toolStripStatusLabel7.Name = "toolStripStatusLabel7";
+            this.toolStripStatusLabel7.Size = new System.Drawing.Size(47, 24);
+            this.toolStripStatusLabel7.Text = "0.00";
+            // 
             // uiLineChart_Trajectory
             // 
             this.uiLineChart_Trajectory.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -2943,6 +3048,7 @@
             // 
             // uiGroupBox_MoveControl
             // 
+            this.uiGroupBox_MoveControl.Controls.Add(this.uiGroupBox1);
             this.uiGroupBox_MoveControl.Controls.Add(this.uiRadioButton_HighSpeed);
             this.uiGroupBox_MoveControl.Controls.Add(this.uiRadioButton_MidSpeed);
             this.uiGroupBox_MoveControl.Controls.Add(this.uiRadioButton_LowSpeed);
@@ -2968,7 +3074,7 @@
             // 
             this.uiRadioButton_HighSpeed.Cursor = System.Windows.Forms.Cursors.Hand;
             this.uiRadioButton_HighSpeed.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiRadioButton_HighSpeed.Location = new System.Drawing.Point(422, 173);
+            this.uiRadioButton_HighSpeed.Location = new System.Drawing.Point(403, 232);
             this.uiRadioButton_HighSpeed.MinimumSize = new System.Drawing.Size(1, 1);
             this.uiRadioButton_HighSpeed.Name = "uiRadioButton_HighSpeed";
             this.uiRadioButton_HighSpeed.Size = new System.Drawing.Size(150, 29);
@@ -2979,7 +3085,7 @@
             // 
             this.uiRadioButton_MidSpeed.Cursor = System.Windows.Forms.Cursors.Hand;
             this.uiRadioButton_MidSpeed.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiRadioButton_MidSpeed.Location = new System.Drawing.Point(422, 123);
+            this.uiRadioButton_MidSpeed.Location = new System.Drawing.Point(403, 182);
             this.uiRadioButton_MidSpeed.MinimumSize = new System.Drawing.Size(1, 1);
             this.uiRadioButton_MidSpeed.Name = "uiRadioButton_MidSpeed";
             this.uiRadioButton_MidSpeed.Size = new System.Drawing.Size(150, 29);
@@ -2991,7 +3097,7 @@
             this.uiRadioButton_LowSpeed.Checked = true;
             this.uiRadioButton_LowSpeed.Cursor = System.Windows.Forms.Cursors.Hand;
             this.uiRadioButton_LowSpeed.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiRadioButton_LowSpeed.Location = new System.Drawing.Point(422, 73);
+            this.uiRadioButton_LowSpeed.Location = new System.Drawing.Point(403, 132);
             this.uiRadioButton_LowSpeed.MinimumSize = new System.Drawing.Size(1, 1);
             this.uiRadioButton_LowSpeed.Name = "uiRadioButton_LowSpeed";
             this.uiRadioButton_LowSpeed.Size = new System.Drawing.Size(150, 29);
@@ -3089,48 +3195,43 @@
             this.uiImageButton_Up.TabStop = false;
             this.uiImageButton_Up.Text = null;
             // 
-            // toolStripStatusLabel1
+            // uiGroupBox1
             // 
-            this.toolStripStatusLabel1.AutoSize = false;
-            this.toolStripStatusLabel1.BackColor = System.Drawing.Color.Red;
-            this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-            this.toolStripStatusLabel1.Size = new System.Drawing.Size(70, 24);
+            this.uiGroupBox1.Controls.Add(this.uiRadioButton_Card2);
+            this.uiGroupBox1.Controls.Add(this.uiRadioButton_Card1);
+            this.uiGroupBox1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiGroupBox1.Location = new System.Drawing.Point(353, 32);
+            this.uiGroupBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.uiGroupBox1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiGroupBox1.Name = "uiGroupBox1";
+            this.uiGroupBox1.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
+            this.uiGroupBox1.Size = new System.Drawing.Size(254, 88);
+            this.uiGroupBox1.TabIndex = 5;
+            this.uiGroupBox1.Text = "机器选择";
+            this.uiGroupBox1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // toolStripStatusLabel2
+            // uiRadioButton_Card1
             // 
-            this.toolStripStatusLabel2.Name = "toolStripStatusLabel2";
-            this.toolStripStatusLabel2.Size = new System.Drawing.Size(94, 24);
-            this.toolStripStatusLabel2.Text = "X轴位置：";
+            this.uiRadioButton_Card1.Checked = true;
+            this.uiRadioButton_Card1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.uiRadioButton_Card1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiRadioButton_Card1.Location = new System.Drawing.Point(0, 35);
+            this.uiRadioButton_Card1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiRadioButton_Card1.Name = "uiRadioButton_Card1";
+            this.uiRadioButton_Card1.Size = new System.Drawing.Size(101, 34);
+            this.uiRadioButton_Card1.TabIndex = 0;
+            this.uiRadioButton_Card1.Text = "ZMC204";
             // 
-            // toolStripStatusLabel3
+            // uiRadioButton_Card2
             // 
-            this.toolStripStatusLabel3.Name = "toolStripStatusLabel3";
-            this.toolStripStatusLabel3.Size = new System.Drawing.Size(47, 24);
-            this.toolStripStatusLabel3.Text = "0.00";
-            // 
-            // toolStripStatusLabel4
-            // 
-            this.toolStripStatusLabel4.Name = "toolStripStatusLabel4";
-            this.toolStripStatusLabel4.Size = new System.Drawing.Size(93, 24);
-            this.toolStripStatusLabel4.Text = "Y轴位置：";
-            // 
-            // toolStripStatusLabel5
-            // 
-            this.toolStripStatusLabel5.Name = "toolStripStatusLabel5";
-            this.toolStripStatusLabel5.Size = new System.Drawing.Size(47, 24);
-            this.toolStripStatusLabel5.Text = "0.00";
-            // 
-            // toolStripStatusLabel6
-            // 
-            this.toolStripStatusLabel6.Name = "toolStripStatusLabel6";
-            this.toolStripStatusLabel6.Size = new System.Drawing.Size(93, 24);
-            this.toolStripStatusLabel6.Text = "Z轴位置：";
-            // 
-            // toolStripStatusLabel7
-            // 
-            this.toolStripStatusLabel7.Name = "toolStripStatusLabel7";
-            this.toolStripStatusLabel7.Size = new System.Drawing.Size(47, 24);
-            this.toolStripStatusLabel7.Text = "0.00";
+            this.uiRadioButton_Card2.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.uiRadioButton_Card2.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiRadioButton_Card2.Location = new System.Drawing.Point(122, 35);
+            this.uiRadioButton_Card2.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiRadioButton_Card2.Name = "uiRadioButton_Card2";
+            this.uiRadioButton_Card2.Size = new System.Drawing.Size(101, 34);
+            this.uiRadioButton_Card2.TabIndex = 0;
+            this.uiRadioButton_Card2.Text = "ZMC304";
             // 
             // Main
             // 
@@ -3176,6 +3277,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Down)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Left)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Up)).EndInit();
+            this.uiGroupBox1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -3391,5 +3493,8 @@
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel5;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel6;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel7;
+        private Sunny.UI.UIGroupBox uiGroupBox1;
+        private Sunny.UI.UIRadioButton uiRadioButton_Card2;
+        private Sunny.UI.UIRadioButton uiRadioButton_Card1;
     }
 }
