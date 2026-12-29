@@ -31,9 +31,9 @@ namespace DL_WBY_PROJECT01
             motion = new Zmotion();
             ApiResult<List<string>> result = motion.GetIp();
             dn = new Dictionary<string, int>();
-            dn.Add("z", 0);
-            dn.Add("y", 3);
-            dn.Add("x", 1);
+            dn.Add("x", 0);
+            dn.Add("y", 1);
+            dn.Add("z", 3);
 
             if (result.isSuccess)
             {
@@ -57,7 +57,7 @@ namespace DL_WBY_PROJECT01
 
         private void SpeedConfigEntity()
         {
-            List<SpeedConfigEntity> list = SqlHelper.GetInstance().Queryable<SpeedConfigEntity>().Where(it => it.card == "ZMC204").ToList();
+            List<SpeedConfigEntity> list = SqlHelper.GetInstance().Queryable<SpeedConfigEntity>().Where(it => it.card == getbrand()).ToList();
             if (list.Count > 0)
             {
                 Debug.WriteLine(list);
@@ -77,6 +77,8 @@ namespace DL_WBY_PROJECT01
 
         private void WriteDataToUISpeed(UIGroupBox uiGroupBox, SpeedConfigEntity list)
         {
+            if (list == null) return;
+
             foreach (var item in uiGroupBox.Controls.OfType<UITextBox>())
             {
                 switch (item.Tag)
@@ -106,7 +108,7 @@ namespace DL_WBY_PROJECT01
         //初始化Limit数据
         private void LimitGomeConfig()
         {
-            List<LimitGomeConfig> list = SqlHelper.GetInstance().Queryable<LimitGomeConfig>().Where(it => it.card == "ZMC204").ToList();
+            List<LimitGomeConfig> list = SqlHelper.GetInstance().Queryable<LimitGomeConfig>().Where(it => it.card == getbrand()).ToList();
             if (list.Count > 0)
             {
                 Debug.WriteLine(list);
@@ -126,6 +128,7 @@ namespace DL_WBY_PROJECT01
         //从数据库写入页面
         private void WriteDataToUI(UIGroupBox uiGroupBox_AxisX, LimitGomeConfig limitGomeConfig)
         {
+            if (limitGomeConfig == null) { return; }
             foreach (var item in uiGroupBox_AxisX.Controls.OfType<UITextBox>())
             {
                 switch (item.Tag)
@@ -182,7 +185,8 @@ namespace DL_WBY_PROJECT01
                 MessageBox.Show("连接成功");
                 toolStripStatusLabel1.BackColor = Color.Green;
                 motion.SerLimmit(getbrand());
-
+                timer1.Interval = 100;   // 100ms 轮询一次
+                timer1.Start();
             }
             else
             {
@@ -346,14 +350,14 @@ namespace DL_WBY_PROJECT01
                         break;
                 }
             }
-            var exist = SqlHelper.GetInstance().Queryable<SpeedConfigEntity>().Where(x => x.Mode == speedConfigEntity.Mode).First();
+            speedConfigEntity.card = getbrand();
+            var exist = SqlHelper.GetInstance().Queryable<SpeedConfigEntity>().Where(x => x.Mode == speedConfigEntity.Mode && x.card == speedConfigEntity.card).First();
             if (exist == null)
             {
                 SqlHelper.GetInstance().Insertable<SpeedConfigEntity>(speedConfigEntity).ExecuteCommand();
             }
             else
             {
-                speedConfigEntity.card = exist.card;
                 SqlHelper.GetInstance().Updateable<SpeedConfigEntity>(speedConfigEntity).Where(x => x.Id == exist.Id).ExecuteCommand();
             }
             return true;

@@ -1239,7 +1239,7 @@
             this.tabPage_LimitOriginSetting.Controls.Add(this.uiButton_SaveAxisParam);
             this.tabPage_LimitOriginSetting.Location = new System.Drawing.Point(0, 40);
             this.tabPage_LimitOriginSetting.Name = "tabPage_LimitOriginSetting";
-            this.tabPage_LimitOriginSetting.Size = new System.Drawing.Size(1259, 765);
+            this.tabPage_LimitOriginSetting.Size = new System.Drawing.Size(200, 60);
             this.tabPage_LimitOriginSetting.TabIndex = 1;
             this.tabPage_LimitOriginSetting.Text = "限位点原点设置";
             this.tabPage_LimitOriginSetting.UseVisualStyleBackColor = true;
@@ -2657,7 +2657,7 @@
             this.tabPage_IOMonitor.Controls.Add(this.uiGroupBox_IoAxisSafety);
             this.tabPage_IOMonitor.Location = new System.Drawing.Point(0, 40);
             this.tabPage_IOMonitor.Name = "tabPage_IOMonitor";
-            this.tabPage_IOMonitor.Size = new System.Drawing.Size(1259, 765);
+            this.tabPage_IOMonitor.Size = new System.Drawing.Size(200, 60);
             this.tabPage_IOMonitor.TabIndex = 3;
             this.tabPage_IOMonitor.Text = "IO监控";
             this.tabPage_IOMonitor.UseVisualStyleBackColor = true;
@@ -3151,7 +3151,7 @@
             this.uiRadioButton_LowSpeed.Name = "uiRadioButton_LowSpeed";
             this.uiRadioButton_LowSpeed.Size = new System.Drawing.Size(150, 29);
             this.uiRadioButton_LowSpeed.TabIndex = 4;
-            this.uiRadioButton_LowSpeed.Text = "低速";
+            this.uiRadioButton_LowSpeed.Text = "慢速";
             // 
             // uiImageButton_DownRed
             // 

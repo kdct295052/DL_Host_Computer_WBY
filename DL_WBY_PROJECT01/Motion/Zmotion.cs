@@ -21,7 +21,7 @@ namespace DL_WBY_PROJECT01.Motion
         {
             StringBuilder sb = new StringBuilder(1024);
             int a = zmcaux.ZAux_SearchEthlist(sb, 1024, 1000);
-            if (a != 0|| sb.ToString().Trim()==null)
+            if (a != 0|| sb.ToString().Trim().Length==0)
             {
                 return ApiResult<List<string>>.Fail("未搜索到设备");
             }
@@ -48,8 +48,8 @@ namespace DL_WBY_PROJECT01.Motion
 
 
             }
-            zmcaux.ZAux_OpenEth(ipaddr, out phandle);
-            if (phandle != IntPtr.Zero)
+            int code=zmcaux.ZAux_OpenEth(ipaddr, out phandle);
+            if (code==0&&phandle != IntPtr.Zero)
             {
                 return ApiResult<bool>.Success();
 
@@ -106,13 +106,17 @@ namespace DL_WBY_PROJECT01.Motion
             if (phandle == IntPtr.Zero) {
                 return ApiResult<bool>.Fail("未连接");
             }
-            var result1 = SqlHelper.GetInstance().Queryable<LimitGomeConfig>().Where(x => x.card == card).First();
-            var result2 = SqlHelper.GetInstance().Queryable<SpeedConfigEntity>().Where(x => x.Mode == mode).First();
+            var result1 = SqlHelper.GetInstance().Queryable<LimitGomeConfig>().Where(x => x.card == card&&x.AxisNum==nAxis).First();
+            var result2 = SqlHelper.GetInstance().Queryable<SpeedConfigEntity>().Where(x => x.Mode == mode && x.card == card).First();
+            if(result1==null|| result2==null) {
+                return ApiResult<bool>.Fail("未配置参数");
+            }
             int[] errorcode = new int[] { 
             
              //设置轴参数
             //设置指定轴的轴类型。
-            zmcaux.ZAux_Direct_SetAtype(phandle, nAxis, 1),
+            zmcaux.ZAux_Direct_SetAtype(phandle, nAxis, result1.AxisType),
+            //zmcaux.ZAux_Direct_SetAtype(phandle, nAxis, 1),
             //设置脉冲当量（units）    
             zmcaux.ZAux_Direct_SetUnits(phandle, nAxis, result1.PulseNum),
             //设置轴起始速度，单位为 units/s
