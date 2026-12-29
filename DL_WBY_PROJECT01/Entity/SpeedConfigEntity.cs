@@ -14,25 +14,25 @@ namespace DL_WBY_PROJECT01.Entity
         public int Id { get; set; }
 
         [SugarColumn(ColumnName = "TextBox_lspeed", IsNullable = true)]
-        public decimal? TextBox_lspeed { get; set; }
+        public float TextBox_lspeed { get; set; }
 
         [SugarColumn(ColumnName = "mode", IsNullable = true)]
         public string Mode { get; set; }
 
         [SugarColumn(ColumnName = "TextBox_speed", IsNullable = true)]
-        public decimal? TextBox_speed { get; set; }
+        public float TextBox_speed { get; set; }
 
         [SugarColumn(ColumnName = "TextBox_accel", IsNullable = true)]
-        public decimal? TextBox_accel { get; set; }
+        public float TextBox_accel { get; set; }
 
         [SugarColumn(ColumnName = "TextBox_decel", IsNullable = true)]
-        public decimal? TextBox_decel { get; set; }
+        public float TextBox_decel { get; set; }
 
         [SugarColumn(ColumnName = "TextBox_sramp", IsNullable = true)]
-        public decimal? TextBox_sramp { get; set; }
+        public float TextBox_sramp { get; set; }
 
         [SugarColumn(ColumnName = "TextBox_fast", IsNullable = true)]
-        public decimal? TextBox_fast { get; set; }
+        public float TextBox_fast { get; set; }
         public string card { get; set; }
     }
 }

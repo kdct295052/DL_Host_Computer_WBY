@@ -1,4 +1,5 @@
-﻿using DL_WBY_PROJECT01.Entity;
+﻿using cszmcaux;
+using DL_WBY_PROJECT01.Entity;
 using DL_WBY_PROJECT01.Helper;
 using DL_WBY_PROJECT01.Motion;
 using SqlSugar;
@@ -11,14 +12,17 @@ using System.Data;
 using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 namespace DL_WBY_PROJECT01
 {
     public partial class Main : UIForm
     {
+        public Dictionary<string, int> dn;
         public BaseMotion motion;
         public Main()
         {
@@ -26,12 +30,18 @@ namespace DL_WBY_PROJECT01
             #region
             motion = new Zmotion();
             ApiResult<List<string>> result = motion.GetIp();
+            dn = new Dictionary<string, int>();
+            dn.Add("z", 0);
+            dn.Add("y", 3);
+            dn.Add("x", 1);
+
             if (result.isSuccess)
             {
-                foreach (var item in result.data)
-                {
-                    uiComboBox_IP.Items.Add(item);
-                }
+                //foreach (var item in result.data)
+                //{
+                //    uiComboBox_IP.Items.Add(item);
+                //}
+                uiComboBox_IP.DataSource = result.data;
             }
             else
             {
@@ -166,10 +176,13 @@ namespace DL_WBY_PROJECT01
                 MessageBox.Show("请选择IP地址");
                 return;
             }
-            ApiResult<string> result = motion.OpenETH(uiComboBox_IP.SelectedItem.ToString());
+            ApiResult<bool> result = motion.OpenETH(uiComboBox_IP.SelectedItem.ToString());
             if (result.isSuccess)
             {
-                MessageBox.Show(result.message);
+                MessageBox.Show("连接成功");
+                toolStripStatusLabel1.BackColor = Color.Green;
+                motion.SerLimmit(getbrand());
+
             }
             else
             {
@@ -213,7 +226,7 @@ namespace DL_WBY_PROJECT01
             try
             {
 
-                lgc.card = uiRadioButton_Card1.Checked ? "ZMC204" : "ZMC304";
+                lgc.card = getbrand();
                 foreach (var item in uiGroupBox_Axis.Controls.OfType<UITextBox>())
                 {
                     switch (item.Tag)
@@ -274,6 +287,11 @@ namespace DL_WBY_PROJECT01
                 return false;
             }
         }
+
+        private string getbrand()
+        {
+            return uiRadioButton_Card1.Checked ? "ZMC204" : "ZMC304";
+        }
         #endregion
 
         private void uiButton_SaveMotionParam_Click(object sender, EventArgs e)
@@ -282,7 +300,7 @@ namespace DL_WBY_PROJECT01
             SpeedConfigEntity SpeedConfigEntity2 = new SpeedConfigEntity() { Mode = "中速" };
             SpeedConfigEntity SpeedConfigEntity3 = new SpeedConfigEntity() { Mode = "快速" };
             string Msg;
-           
+
             try
             {
                 SqlHelper.GetInstance().BeginTran();
@@ -302,45 +320,114 @@ namespace DL_WBY_PROJECT01
         private bool savespeed(UIGroupBox uiGroupBox_MotionParam, SpeedConfigEntity speedConfigEntity, out string msg)
         {
             msg = string.Empty;
-        
-            
-                foreach (var item in uiGroupBox_MotionParam.Controls.OfType<UITextBox>())
+
+
+            foreach (var item in uiGroupBox_MotionParam.Controls.OfType<UITextBox>())
+            {
+                switch (item.Tag)
                 {
-                    switch (item.Tag)
-                    {
-                        case "TextBox_lspeed":
-                            speedConfigEntity.TextBox_lspeed = Convert.ToInt32(item.Text);
-                            break;
-                        case "TextBox_speed":
-                            speedConfigEntity.TextBox_speed = Convert.ToInt32(item.Text);
-                            break;
-                        case "TextBox_accel":
-                            speedConfigEntity.TextBox_accel = Convert.ToInt32(item.Text);
-                            break;
-                        case "TextBox_decel":
-                            speedConfigEntity.TextBox_decel = Convert.ToInt32(item.Text);
-                            break;
-                        case "TextBox_sramp":
-                            speedConfigEntity.TextBox_sramp = Convert.ToInt32(item.Text);
-                            break;
-                        case "TextBox_fast":
-                            speedConfigEntity.TextBox_fast = Convert.ToInt32(item.Text);
-                            break;
-                    }
+                    case "TextBox_lspeed":
+                        speedConfigEntity.TextBox_lspeed = Convert.ToInt32(item.Text);
+                        break;
+                    case "TextBox_speed":
+                        speedConfigEntity.TextBox_speed = Convert.ToInt32(item.Text);
+                        break;
+                    case "TextBox_accel":
+                        speedConfigEntity.TextBox_accel = Convert.ToInt32(item.Text);
+                        break;
+                    case "TextBox_decel":
+                        speedConfigEntity.TextBox_decel = Convert.ToInt32(item.Text);
+                        break;
+                    case "TextBox_sramp":
+                        speedConfigEntity.TextBox_sramp = Convert.ToInt32(item.Text);
+                        break;
+                    case "TextBox_fast":
+                        speedConfigEntity.TextBox_fast = Convert.ToInt32(item.Text);
+                        break;
                 }
-                var exist = SqlHelper.GetInstance().Queryable<SpeedConfigEntity>().Where(x => x.Mode == speedConfigEntity.Mode).First();
-                if (exist == null) {
-                    SqlHelper.GetInstance().Insertable<SpeedConfigEntity>(speedConfigEntity).ExecuteCommand();
-                }
-                else
-                {
-                    speedConfigEntity.card = exist.card;
-                    SqlHelper.GetInstance().Updateable<SpeedConfigEntity>(speedConfigEntity).Where(x=>x.Id==exist.Id).ExecuteCommand();
-                }
-                return true;
             }
-            
+            var exist = SqlHelper.GetInstance().Queryable<SpeedConfigEntity>().Where(x => x.Mode == speedConfigEntity.Mode).First();
+            if (exist == null)
+            {
+                SqlHelper.GetInstance().Insertable<SpeedConfigEntity>(speedConfigEntity).ExecuteCommand();
+            }
+            else
+            {
+                speedConfigEntity.card = exist.card;
+                SqlHelper.GetInstance().Updateable<SpeedConfigEntity>(speedConfigEntity).Where(x => x.Id == exist.Id).ExecuteCommand();
+            }
+            return true;
+        }
+
+        private void Main_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            motion.DisConnect();
+        }
+
+        private void uiImageButton_Up_MouseDown(object sender, MouseEventArgs e)
+        {
+            UIImageButton ubtn = sender as UIImageButton;
+            string[] a = ubtn.Tag.ToString().Split(',');
+
+            ApiResult<bool> ap = motion.Continuous_motion(dn[a[0]], Convert.ToInt32(a[1]), GetSpeedModel(), getbrand());
+            Debug.WriteLine(ap.message);
 
         }
+
+        private string GetSpeedModel()
+        {
+            if (uiRadioButton_LowSpeed.Checked)
+            {
+                return uiRadioButton_LowSpeed.Text;
+            }
+            else if (uiRadioButton_MidSpeed.Checked)
+            {
+                return uiRadioButton_MidSpeed.Text;
+            }
+            else
+            {
+                return uiRadioButton_HighSpeed.Text;
+            }
+        }
+
+        private void uiImageButton_Up_MouseUp(object sender, MouseEventArgs e)
+        {
+            UIImageButton ubtn = sender as UIImageButton;
+            string[] a = ubtn.Tag.ToString().Split(',');
+
+            motion.Stop_motion(dn[a[0]], 0);
+        }
+
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            if (motion.phandle != IntPtr.Zero)
+            {
+                foreach (var item in uiGroupBox_IoAxisSafety.Controls.OfType<UILabel>())
+                {
+                    if (item.Tag != null)
+                    {
+                        try
+                        {
+                           int io= Convert.ToInt32(item.Tag.ToString());
+                            //拿到从Tag 的IO值
+                            motion.GetInpit(io, out bool on_off);
+                            if (on_off)
+                            {
+                                item.BackColor = Color.Green;
+                            }
+                            else {
+                                item.BackColor = Color.Red;
+                            }
+                        }
+                        catch (Exception)
+                        {
+
+                            Debug.WriteLine("转换失败");
+                        }
+                    }
+                }
+            }
+        }
     }
+}
 

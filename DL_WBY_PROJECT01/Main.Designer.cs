@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.uiTabControl_Main = new Sunny.UI.UITabControl();
             this.tabPage_MotionControl = new System.Windows.Forms.TabPage();
             this.uiGroupBox_interpolated = new Sunny.UI.UIGroupBox();
@@ -227,6 +228,9 @@
             this.toolStripStatusLabel7 = new System.Windows.Forms.ToolStripStatusLabel();
             this.uiLineChart_Trajectory = new Sunny.UI.UILineChart();
             this.uiGroupBox_MoveControl = new Sunny.UI.UIGroupBox();
+            this.uiGroupBox1 = new Sunny.UI.UIGroupBox();
+            this.uiRadioButton_Card2 = new Sunny.UI.UIRadioButton();
+            this.uiRadioButton_Card1 = new Sunny.UI.UIRadioButton();
             this.uiRadioButton_HighSpeed = new Sunny.UI.UIRadioButton();
             this.uiRadioButton_MidSpeed = new Sunny.UI.UIRadioButton();
             this.uiRadioButton_LowSpeed = new Sunny.UI.UIRadioButton();
@@ -237,9 +241,7 @@
             this.uiImageButton_Down = new Sunny.UI.UIImageButton();
             this.uiImageButton_Left = new Sunny.UI.UIImageButton();
             this.uiImageButton_Up = new Sunny.UI.UIImageButton();
-            this.uiGroupBox1 = new Sunny.UI.UIGroupBox();
-            this.uiRadioButton_Card1 = new Sunny.UI.UIRadioButton();
-            this.uiRadioButton_Card2 = new Sunny.UI.UIRadioButton();
+            this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.uiTabControl_Main.SuspendLayout();
             this.tabPage_MotionControl.SuspendLayout();
             this.uiGroupBox_interpolated.SuspendLayout();
@@ -264,6 +266,7 @@
             this.uiTextBox_log.SuspendLayout();
             this.statusStrip_Main.SuspendLayout();
             this.uiGroupBox_MoveControl.SuspendLayout();
+            this.uiGroupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_DownRed)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_UpGreen)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Stop)).BeginInit();
@@ -271,7 +274,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Down)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Left)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Up)).BeginInit();
-            this.uiGroupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
             // uiTabControl_Main
@@ -2038,7 +2040,7 @@
             this.tabPage_MotionParamSetting.Controls.Add(this.uiGroupBox_MotionParam1);
             this.tabPage_MotionParamSetting.Location = new System.Drawing.Point(0, 40);
             this.tabPage_MotionParamSetting.Name = "tabPage_MotionParamSetting";
-            this.tabPage_MotionParamSetting.Size = new System.Drawing.Size(1259, 765);
+            this.tabPage_MotionParamSetting.Size = new System.Drawing.Size(200, 60);
             this.tabPage_MotionParamSetting.TabIndex = 2;
             this.tabPage_MotionParamSetting.Text = "运动参数设置";
             this.tabPage_MotionParamSetting.UseVisualStyleBackColor = true;
@@ -2655,7 +2657,7 @@
             this.tabPage_IOMonitor.Controls.Add(this.uiGroupBox_IoAxisSafety);
             this.tabPage_IOMonitor.Location = new System.Drawing.Point(0, 40);
             this.tabPage_IOMonitor.Name = "tabPage_IOMonitor";
-            this.tabPage_IOMonitor.Size = new System.Drawing.Size(200, 60);
+            this.tabPage_IOMonitor.Size = new System.Drawing.Size(1259, 765);
             this.tabPage_IOMonitor.TabIndex = 3;
             this.tabPage_IOMonitor.Text = "IO监控";
             this.tabPage_IOMonitor.UseVisualStyleBackColor = true;
@@ -2868,6 +2870,7 @@
             this.uiLabel_IoXPositiveLimit.Name = "uiLabel_IoXPositiveLimit";
             this.uiLabel_IoXPositiveLimit.Size = new System.Drawing.Size(104, 42);
             this.uiLabel_IoXPositiveLimit.TabIndex = 6;
+            this.uiLabel_IoXPositiveLimit.Tag = "9";
             // 
             // uiLabel_IoXOrigin
             // 
@@ -2878,6 +2881,7 @@
             this.uiLabel_IoXOrigin.Name = "uiLabel_IoXOrigin";
             this.uiLabel_IoXOrigin.Size = new System.Drawing.Size(104, 42);
             this.uiLabel_IoXOrigin.TabIndex = 7;
+            this.uiLabel_IoXOrigin.Tag = "8";
             // 
             // uiLabel_IoXNegativeLimit
             // 
@@ -2888,6 +2892,7 @@
             this.uiLabel_IoXNegativeLimit.Name = "uiLabel_IoXNegativeLimit";
             this.uiLabel_IoXNegativeLimit.Size = new System.Drawing.Size(104, 42);
             this.uiLabel_IoXNegativeLimit.TabIndex = 8;
+            this.uiLabel_IoXNegativeLimit.Tag = "10";
             // 
             // uiLabel_IoYPositiveLimit
             // 
@@ -2898,6 +2903,7 @@
             this.uiLabel_IoYPositiveLimit.Name = "uiLabel_IoYPositiveLimit";
             this.uiLabel_IoYPositiveLimit.Size = new System.Drawing.Size(104, 42);
             this.uiLabel_IoYPositiveLimit.TabIndex = 9;
+            this.uiLabel_IoYPositiveLimit.Tag = "1";
             // 
             // uiLabel_IoYOrigin
             // 
@@ -2908,6 +2914,7 @@
             this.uiLabel_IoYOrigin.Name = "uiLabel_IoYOrigin";
             this.uiLabel_IoYOrigin.Size = new System.Drawing.Size(104, 42);
             this.uiLabel_IoYOrigin.TabIndex = 10;
+            this.uiLabel_IoYOrigin.Tag = "0";
             // 
             // uiLabel_IoYNegativeLimit
             // 
@@ -2918,6 +2925,7 @@
             this.uiLabel_IoYNegativeLimit.Name = "uiLabel_IoYNegativeLimit";
             this.uiLabel_IoYNegativeLimit.Size = new System.Drawing.Size(104, 42);
             this.uiLabel_IoYNegativeLimit.TabIndex = 11;
+            this.uiLabel_IoYNegativeLimit.Tag = "2";
             // 
             // uiLabel_IoZPositiveLimit
             // 
@@ -2928,6 +2936,7 @@
             this.uiLabel_IoZPositiveLimit.Name = "uiLabel_IoZPositiveLimit";
             this.uiLabel_IoZPositiveLimit.Size = new System.Drawing.Size(104, 42);
             this.uiLabel_IoZPositiveLimit.TabIndex = 12;
+            this.uiLabel_IoZPositiveLimit.Tag = "13";
             // 
             // uiLabel_IoZOrigin
             // 
@@ -2938,6 +2947,7 @@
             this.uiLabel_IoZOrigin.Name = "uiLabel_IoZOrigin";
             this.uiLabel_IoZOrigin.Size = new System.Drawing.Size(104, 42);
             this.uiLabel_IoZOrigin.TabIndex = 13;
+            this.uiLabel_IoZOrigin.Tag = "11";
             // 
             // uiLabel_IoZNegativeLimit
             // 
@@ -2948,6 +2958,7 @@
             this.uiLabel_IoZNegativeLimit.Name = "uiLabel_IoZNegativeLimit";
             this.uiLabel_IoZNegativeLimit.Size = new System.Drawing.Size(104, 42);
             this.uiLabel_IoZNegativeLimit.TabIndex = 14;
+            this.uiLabel_IoZNegativeLimit.Tag = "12";
             // 
             // uiTextBox_log
             // 
@@ -3070,6 +3081,44 @@
             this.uiGroupBox_MoveControl.Text = "运动控制";
             this.uiGroupBox_MoveControl.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // uiGroupBox1
+            // 
+            this.uiGroupBox1.Controls.Add(this.uiRadioButton_Card2);
+            this.uiGroupBox1.Controls.Add(this.uiRadioButton_Card1);
+            this.uiGroupBox1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiGroupBox1.Location = new System.Drawing.Point(353, 32);
+            this.uiGroupBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.uiGroupBox1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiGroupBox1.Name = "uiGroupBox1";
+            this.uiGroupBox1.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
+            this.uiGroupBox1.Size = new System.Drawing.Size(254, 88);
+            this.uiGroupBox1.TabIndex = 5;
+            this.uiGroupBox1.Text = "机器选择";
+            this.uiGroupBox1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // uiRadioButton_Card2
+            // 
+            this.uiRadioButton_Card2.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.uiRadioButton_Card2.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiRadioButton_Card2.Location = new System.Drawing.Point(122, 35);
+            this.uiRadioButton_Card2.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiRadioButton_Card2.Name = "uiRadioButton_Card2";
+            this.uiRadioButton_Card2.Size = new System.Drawing.Size(101, 34);
+            this.uiRadioButton_Card2.TabIndex = 0;
+            this.uiRadioButton_Card2.Text = "ZMC304";
+            // 
+            // uiRadioButton_Card1
+            // 
+            this.uiRadioButton_Card1.Checked = true;
+            this.uiRadioButton_Card1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.uiRadioButton_Card1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiRadioButton_Card1.Location = new System.Drawing.Point(0, 35);
+            this.uiRadioButton_Card1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiRadioButton_Card1.Name = "uiRadioButton_Card1";
+            this.uiRadioButton_Card1.Size = new System.Drawing.Size(101, 34);
+            this.uiRadioButton_Card1.TabIndex = 0;
+            this.uiRadioButton_Card1.Text = "ZMC204";
+            // 
             // uiRadioButton_HighSpeed
             // 
             this.uiRadioButton_HighSpeed.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -3079,7 +3128,7 @@
             this.uiRadioButton_HighSpeed.Name = "uiRadioButton_HighSpeed";
             this.uiRadioButton_HighSpeed.Size = new System.Drawing.Size(150, 29);
             this.uiRadioButton_HighSpeed.TabIndex = 4;
-            this.uiRadioButton_HighSpeed.Text = "高速";
+            this.uiRadioButton_HighSpeed.Text = "快速";
             // 
             // uiRadioButton_MidSpeed
             // 
@@ -3115,7 +3164,10 @@
             this.uiImageButton_DownRed.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.uiImageButton_DownRed.TabIndex = 3;
             this.uiImageButton_DownRed.TabStop = false;
+            this.uiImageButton_DownRed.Tag = "z,-1";
             this.uiImageButton_DownRed.Text = null;
+            this.uiImageButton_DownRed.MouseDown += new System.Windows.Forms.MouseEventHandler(this.uiImageButton_Up_MouseDown);
+            this.uiImageButton_DownRed.MouseUp += new System.Windows.Forms.MouseEventHandler(this.uiImageButton_Up_MouseUp);
             // 
             // uiImageButton_UpGreen
             // 
@@ -3128,7 +3180,10 @@
             this.uiImageButton_UpGreen.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.uiImageButton_UpGreen.TabIndex = 2;
             this.uiImageButton_UpGreen.TabStop = false;
+            this.uiImageButton_UpGreen.Tag = "z,1";
             this.uiImageButton_UpGreen.Text = null;
+            this.uiImageButton_UpGreen.MouseDown += new System.Windows.Forms.MouseEventHandler(this.uiImageButton_Up_MouseDown);
+            this.uiImageButton_UpGreen.MouseUp += new System.Windows.Forms.MouseEventHandler(this.uiImageButton_Up_MouseUp);
             // 
             // uiImageButton_Stop
             // 
@@ -3154,7 +3209,10 @@
             this.uiImageButton_Right.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.uiImageButton_Right.TabIndex = 0;
             this.uiImageButton_Right.TabStop = false;
+            this.uiImageButton_Right.Tag = "x,-1";
             this.uiImageButton_Right.Text = null;
+            this.uiImageButton_Right.MouseDown += new System.Windows.Forms.MouseEventHandler(this.uiImageButton_Up_MouseDown);
+            this.uiImageButton_Right.MouseUp += new System.Windows.Forms.MouseEventHandler(this.uiImageButton_Up_MouseUp);
             // 
             // uiImageButton_Down
             // 
@@ -3167,7 +3225,10 @@
             this.uiImageButton_Down.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.uiImageButton_Down.TabIndex = 0;
             this.uiImageButton_Down.TabStop = false;
+            this.uiImageButton_Down.Tag = "y,1";
             this.uiImageButton_Down.Text = null;
+            this.uiImageButton_Down.MouseDown += new System.Windows.Forms.MouseEventHandler(this.uiImageButton_Up_MouseDown);
+            this.uiImageButton_Down.MouseUp += new System.Windows.Forms.MouseEventHandler(this.uiImageButton_Up_MouseUp);
             // 
             // uiImageButton_Left
             // 
@@ -3180,7 +3241,10 @@
             this.uiImageButton_Left.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.uiImageButton_Left.TabIndex = 0;
             this.uiImageButton_Left.TabStop = false;
+            this.uiImageButton_Left.Tag = "x,1";
             this.uiImageButton_Left.Text = null;
+            this.uiImageButton_Left.MouseDown += new System.Windows.Forms.MouseEventHandler(this.uiImageButton_Up_MouseDown);
+            this.uiImageButton_Left.MouseUp += new System.Windows.Forms.MouseEventHandler(this.uiImageButton_Up_MouseUp);
             // 
             // uiImageButton_Up
             // 
@@ -3193,45 +3257,14 @@
             this.uiImageButton_Up.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.uiImageButton_Up.TabIndex = 0;
             this.uiImageButton_Up.TabStop = false;
+            this.uiImageButton_Up.Tag = "y,-1";
             this.uiImageButton_Up.Text = null;
+            this.uiImageButton_Up.MouseDown += new System.Windows.Forms.MouseEventHandler(this.uiImageButton_Up_MouseDown);
+            this.uiImageButton_Up.MouseUp += new System.Windows.Forms.MouseEventHandler(this.uiImageButton_Up_MouseUp);
             // 
-            // uiGroupBox1
+            // timer1
             // 
-            this.uiGroupBox1.Controls.Add(this.uiRadioButton_Card2);
-            this.uiGroupBox1.Controls.Add(this.uiRadioButton_Card1);
-            this.uiGroupBox1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiGroupBox1.Location = new System.Drawing.Point(353, 32);
-            this.uiGroupBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.uiGroupBox1.MinimumSize = new System.Drawing.Size(1, 1);
-            this.uiGroupBox1.Name = "uiGroupBox1";
-            this.uiGroupBox1.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
-            this.uiGroupBox1.Size = new System.Drawing.Size(254, 88);
-            this.uiGroupBox1.TabIndex = 5;
-            this.uiGroupBox1.Text = "机器选择";
-            this.uiGroupBox1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // uiRadioButton_Card1
-            // 
-            this.uiRadioButton_Card1.Checked = true;
-            this.uiRadioButton_Card1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.uiRadioButton_Card1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiRadioButton_Card1.Location = new System.Drawing.Point(0, 35);
-            this.uiRadioButton_Card1.MinimumSize = new System.Drawing.Size(1, 1);
-            this.uiRadioButton_Card1.Name = "uiRadioButton_Card1";
-            this.uiRadioButton_Card1.Size = new System.Drawing.Size(101, 34);
-            this.uiRadioButton_Card1.TabIndex = 0;
-            this.uiRadioButton_Card1.Text = "ZMC204";
-            // 
-            // uiRadioButton_Card2
-            // 
-            this.uiRadioButton_Card2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.uiRadioButton_Card2.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiRadioButton_Card2.Location = new System.Drawing.Point(122, 35);
-            this.uiRadioButton_Card2.MinimumSize = new System.Drawing.Size(1, 1);
-            this.uiRadioButton_Card2.Name = "uiRadioButton_Card2";
-            this.uiRadioButton_Card2.Size = new System.Drawing.Size(101, 34);
-            this.uiRadioButton_Card2.TabIndex = 0;
-            this.uiRadioButton_Card2.Text = "ZMC304";
+            this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
             // Main
             // 
@@ -3244,6 +3277,7 @@
             this.Name = "Main";
             this.Text = "大林上位机";
             this.ZoomScaleRect = new System.Drawing.Rectangle(22, 22, 1898, 1024);
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.Main_FormClosed);
             this.uiTabControl_Main.ResumeLayout(false);
             this.tabPage_MotionControl.ResumeLayout(false);
             this.uiGroupBox_interpolated.ResumeLayout(false);
@@ -3270,6 +3304,7 @@
             this.statusStrip_Main.ResumeLayout(false);
             this.statusStrip_Main.PerformLayout();
             this.uiGroupBox_MoveControl.ResumeLayout(false);
+            this.uiGroupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_DownRed)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_UpGreen)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Stop)).EndInit();
@@ -3277,7 +3312,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Down)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Left)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.uiImageButton_Up)).EndInit();
-            this.uiGroupBox1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -3496,5 +3530,6 @@
         private Sunny.UI.UIGroupBox uiGroupBox1;
         private Sunny.UI.UIRadioButton uiRadioButton_Card2;
         private Sunny.UI.UIRadioButton uiRadioButton_Card1;
+        private System.Windows.Forms.Timer timer1;
     }
 }

@@ -15,22 +15,22 @@ namespace DL_WBY_PROJECT01.Entity
         public int Id { get; set; }
 
         [SugarColumn(ColumnName = "axisNum", IsNullable = true)]
-        public int? AxisNum { get; set; }
+        public int AxisNum { get; set; }
 
         [SugarColumn(ColumnName = "pulseNum", IsNullable = true)]
-        public int? PulseNum { get; set; }
+        public int PulseNum { get; set; }
 
         [SugarColumn(ColumnName = "forwardLimitIo", IsNullable = true)]
-        public int? ForwardLimitIo { get; set; }
+        public int ForwardLimitIo { get; set; }
 
         [SugarColumn(ColumnName = "negativeLimitIo", IsNullable = true)]
-        public int? NegativeLimitIo { get; set; }
+        public int NegativeLimitIo { get; set; }
 
         [SugarColumn(ColumnName = "homeIo", IsNullable = true)]
-        public int? HomeIo { get; set; }
+        public int HomeIo { get; set; }
 
         [SugarColumn(ColumnName = "axisType", IsNullable = true)]
-        public int? AxisType { get; set; }
+        public int AxisType { get; set; }
 
         [SugarColumn(ColumnName = "forwardReversed", IsNullable = true)]
         public bool  ForwardReversed { get; set; }
